@@ -1,0 +1,7 @@
+target/
+tutorschedule.db
+*.class
+*.jar
+.DS_Store
+.idea/
+*.iml

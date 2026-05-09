@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px 60px;
+            border: 1px solid #ddd;
+            width: 500px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+        }
+        .detail {
+            font-size: 0.95rem;
+            margin: 8px 0;
+            color: #333;
+        }
+        .note {
+            color: #555;
+            margin: 24px 0;
+            font-size: 0.85rem;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 20px;
+            background-color: #666;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #444;
+        }
+        .cancel-btn {
+            background-color: #c00;
+            margin-left: 10px;
+        }
+        .cancel-btn:hover {
+            background-color: #900;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Booking Confirmed</h1>
+        <div class="detail">Confirmation #: <span th:text="${appointmentId}"></span></div>
+        <div class="detail">Tutor: <span th:text="${tutorName}"></span></div>
+        <div class="detail">Time slot: <span th:text="${slotTime}"></span></div>
+        <p class="note">A confirmation email has been sent to <span th:text="${studentEmail}"></span></p>
+        <a class="btn" th:href="@{/}">Back to Home</a>
+        <form method="post" th:action="@{/appointments/cancel}" style="display:inline">
+            <input type="hidden" name="appointmentId" th:value="${appointmentId}" />
+            <button type="submit" class="btn cancel-btn">Cancel Booking</button>
+        </form>
+    </div>
+</body>
+</html>
